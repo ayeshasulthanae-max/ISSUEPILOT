@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI-powered GitHub issue triage and classification dashboard" />
+    <title>IssuePilot · GitHub Issue Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">✦</span><span>IssuePilot</span></div>
+        <p class="eyebrow">WORKSPACE</p>
+        <nav>
+          <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+          <button class="nav-item" data-view="issues"><span>◈</span> Issues</button>
+          <button class="nav-item" data-view="history"><span>↺</span> Analysis history</button>
+        </nav>
+        <div class="sidebar-footer"><div class="status-dot"></div><div><strong>AI engine ready</strong><small>Gemini connected securely</small></div></div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar"><div><p class="eyebrow">GITHUB ISSUE INTELLIGENCE</p><h1 id="page-title">Good morning, developer <span>✦</span></h1></div><button class="icon-button" id="refresh-button" title="Refresh issues">↻</button></header>
+        <div id="toast" class="toast" role="status"></div>
+        <section class="connect-card"><div class="connect-icon">⌘</div><div class="connect-copy"><h2>Connect a GitHub repository</h2><p>Bring your issues into one focused workspace and let AI triage the noise.</p></div><form id="connect-form" class="connect-form"><input id="repo-url" type="url" placeholder="https://github.com/owner/repository" required /><button class="primary-button" type="submit">Connect repository <span>→</span></button></form></section>
+        <section id="dashboard-view" class="view active-view">
+          <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Repository pulse</h2></div><span id="repo-name" class="repo-pill">No repository connected</span></div>
+          <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Total analysed</span><span class="stat-icon purple">✦</span></div><strong id="stat-total">0</strong><small>Across this repository</small></article><article class="stat-card"><div class="stat-top"><span>Open issues</span><span class="stat-icon blue">↗</span></div><strong id="stat-open">0</strong><small>Need attention</small></article><article class="stat-card"><div class="stat-top"><span>Closed issues</span><span class="stat-icon green">✓</span></div><strong id="stat-closed">0</strong><small>Resolved issues</small></article><article class="stat-card"><div class="stat-top"><span>Critical priority</span><span class="stat-icon coral">!</span></div><strong id="stat-critical">0</strong><small>Flagged by AI</small></article></div>
+          <div class="section-heading recent-heading"><div><p class="eyebrow">INBOX</p><h2>Recently analysed</h2></div><button class="text-button" data-view="issues">View all issues →</button></div>
+          <div id="recent-list" class="issue-list empty-state"><div class="empty-icon">◌</div><h3>Your workspace is waiting</h3><p>Connect a repository above to fetch and analyse real GitHub issues.</p></div>
+        </section>
+        <section id="issues-view" class="view"><div class="section-heading"><div><p class="eyebrow">TRIAGE QUEUE</p><h2>All repository issues</h2></div></div><div class="toolbar"><div class="search-box">⌕<input id="search-input" placeholder="Search title or keyword" /></div><select id="category-filter"><option value="">All categories</option><option>Bug</option><option>Feature Request</option><option>Documentation</option><option>Enhancement</option><option>Question</option><option>Security</option><option>Other</option></select><select id="priority-filter"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><select id="status-filter"><option value="">All status</option><option value="open">Open</option><option value="closed">Closed</option></select></div><div id="issues-list" class="issue-list empty-state"><div class="empty-icon">⌁</div><h3>No issues loaded</h3><p>Connect a GitHub repository to start triaging.</p></div></section>
+        <section id="history-view" class="view"><div class="section-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Analysis history</h2></div></div><div id="history-list" class="issue-list empty-state"><div class="empty-icon">↺</div><h3>No analysis history yet</h3><p>Analyses saved to Supabase will appear here.</p></div></section>
+      </main>
+    </div>
+    <div id="analysis-modal" class="modal-backdrop hidden"><div class="modal"><button class="modal-close" id="modal-close">×</button><p class="eyebrow">AI ANALYSIS</p><h2 id="modal-title">Issue analysis</h2><div id="modal-body"></div></div></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
